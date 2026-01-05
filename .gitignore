@@ -1,0 +1,70 @@
+# ==========================
+# DEPENDENCIAS (Universal)
+# ==========================
+node_modules/
+.pnp
+.pnp.js
+
+# ==========================
+# VARIABLES DE ENTORNO Y SEGURIDAD
+# ==========================
+# Ignora todos los archivos .env excepto el de ejemplo (si quisieras tenerlo)
+.env
+.env.*
+!.env.example
+
+# ==========================
+# COMPILACIÓN Y BUILDS
+# ==========================
+# General / React Vite
+build/
+dist/
+
+# Next.js (Frontend User)
+.next/
+out/
+
+# ==========================
+# LOGS Y DEPURACIÓN
+# ==========================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# ==========================
+# IDE Y SISTEMA OPERATIVO
+# ==========================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Mac
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editores (VS Code, IntelliJ)
+.idea/
+.vscode/
+*.suo
+*.ntvs
+*.njsproj
+*.sln
+*.swp
+
+# ==========================
+# TESTING Y COVERAGE
+# ==========================
+coverage/
+.nyc_output/
+
+# ==========================
+# VARIOS / BASES DE DATOS LOCALES
+# ==========================
+*.sqlite
+*.db
+/data/*.db
