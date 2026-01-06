@@ -6,6 +6,6 @@ export const ministroSchema = z.object({
     fotoUrl: z.string().url("Debe ser una url valida"),
     nroTelefono: z.string().max(20).optional(),
     cargoId : z.number().int().positive(),
-    sedeId : z.number().int().positive,
+    sedeId : z.number().int().positive(),
 
 });

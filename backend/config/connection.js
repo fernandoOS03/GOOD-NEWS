@@ -8,8 +8,7 @@ import Ministro from "../models/m_ministro.js";
 import Testimonio from "../models/m_testimonio.js";
 import TipoEvento from "../models/m_tipoEvento.js";
 import HoraPiadosa from "../models/m_horaPiadosa.js";
-import SedeNacional from "../models/m_sedeNacional.js";
-import SedeInternacional from "../models/m_sedeInternacional.js";
+import Sede from "../models/m_sede.js";
 
 export const connection = async () => {
     try {
@@ -21,7 +20,7 @@ export const connection = async () => {
 
         // //TABLAS SIN FK DEPENDIENTES DE OTRAS TABLAS
         // await Cargo.sync({ alter: true });
-        // await SedeNacional.sync({ alter: true });
+        // await Sede.sync({ alter: true });
         // await TipoEvento.sync({ alter: true });
 
         // await Ministro.sync({ alter: true });
@@ -33,7 +32,6 @@ export const connection = async () => {
         // await HoraPiadosa.sync({ alter: true });
 
         // //CREAMOS LAS TABLAS QUE TIENE RELACION
-        // await SedeInternacional.sync({ alter: true });
         // await Noticia.sync({ alter: true });
         // await Usuario.sync({ alter: true });
 
