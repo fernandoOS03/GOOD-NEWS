@@ -17,7 +17,7 @@ const Ministro = database.define('Ministro', {
         allowNull: false,
     },
     fotoUrl: {
-        type: DataTypes.STRING(500),
+        type: DataTypes.STRING(100),
         allowNull: false 
     },
     nroTelefono: {
