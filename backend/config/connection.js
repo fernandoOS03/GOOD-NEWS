@@ -10,7 +10,7 @@ import TipoEvento from "../models/m_tipoEvento.js";
 import HoraPiadosa from "../models/m_horaPiadosa.js";
 import Sede from "../models/m_sede.js";
 
-export const connection = async () => {
+export const connection = async ({force} ={}) => {
     try {
         await database.authenticate();
         console.log("Conexion Exitosa");
@@ -34,6 +34,8 @@ export const connection = async () => {
         // //CREAMOS LAS TABLAS QUE TIENE RELACION
         // await Noticia.sync({ alter: true });
         // await Usuario.sync({ alter: true });
+
+        await database.sync({force : force, alter : true});
 
     } catch (error) {
         console.error("Error en la conexion y sincronizacion : ", error);

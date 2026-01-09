@@ -1,8 +1,8 @@
-import m_sedeNacional from "../models/m_sedeNacional.js";
+import m_sedes from "../models/m_sede.js";
 
 export const getSedes = async () => {
     try {
-        const sedeNacional = await m_sedeNacional.findAll({
+        const sedeNacional = await m_sedes.findAll({
             include: ['ministro']
         });
         return sedeNacional;
@@ -14,51 +14,51 @@ export const getSedes = async () => {
 
 export const createSede = async (datosSede) => {
     try {
-        const resultado = await m_sedeNacional.create(datosSedeNacional);
+        const resultado = await m_sedes.create(datosSede);
         return resultado.id;
     } catch (error) {
-        console.error(" [Servicio] Error al crear sede Nacional en la DB: ", error);
+        console.error(" [Servicio] Error al crear sede en la DB: ", error);
         throw error;
     }
 };
 
-export const updateSede = async (id, datosSedeNacional) => {
+export const updateSede = async (id, datosSede) => {
     try {
-        const resultado = await m_sedeNacional.update(datosSedeNacional, {
+        const resultado = await m_sedes.update(datosSede, {
             where: { id: id }
         });
         return resultado[0];
     } catch (error) {
-        console.error(" [Servicio] Error al editar sedeNacional en la DB: ", error);
+        console.error(" [Servicio] Error al editar sede en la DB: ", error);
         throw error;
     }
 };
 
 export const deleteSede = async (id) => {
     try {
-        const resultado = await m_sedeNacional.destroy({ where: { id: id } });
+        const resultado = await m_sedes.destroy({ where: { id: id } });
         return resultado;
     } catch (error) {
-        console.error(" [Servicio] Error al eliminar sedeNacional en la DB: ", error);
+        console.error(" [Servicio] Error al eliminar sede en la DB: ", error);
         throw error;
     }
 };
 
 export const getSedeById = async (id) => {
     try {
-        const sedeNacional = await m_sedeNacional.findByPk(id, {
+        const sedeNacional = await m_sedes.findByPk(id, {
             include: ['ministro']
         });
         return sedeNacional;
     } catch (error) {
-        console.error(" [Servicio] Error al obtener sedeNacional de la DB: ", error);
+        console.error(" [Servicio] Error al obtener sede de la DB: ", error);
         throw error;
     }
 };
 
 export const getSedeConMinistro = async (idSede) => {
     try {
-        const sedeConMinistro = await m_sedeNacional.findByPk(idSede, {
+        const sedeConMinistro = await m_sedes.findByPk(idSede, {
             include: ['ministro']
         });
         return sedeConMinistro;
