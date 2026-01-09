@@ -17,7 +17,6 @@ export const getMinistros = async (page = 1, limit = 10) => {
             currentPages: page,
             ministros: rows
         }
-        return ministros;
     } catch (error) {
         console.error(" [Servicio] Error al obtener los ministros de la DB: ", error);
         throw error;

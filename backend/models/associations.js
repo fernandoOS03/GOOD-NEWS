@@ -9,13 +9,13 @@ import Testimonio from "./m_testimonio.js";
 //========= RELACION CARGO 1 - M TESTIMONIOS ========= 
 Testimonio.belongsTo(Cargo, {
     //Usamos el nombre que se la FK que se definio en el modelo, en este caso Testimonio.
-    foreignKey: 'cargosId',
+    foreignKey: 'cargoId',
     //Este alias se usara para hacer el join(POPULATE) desde Testimonio
     as: 'cargo'
 });
 
 Cargo.hasMany(Testimonio, {
-    foreignKey: 'cargosId',
+    foreignKey: 'cargoId',
     as: 'testimonios'
 });
 
@@ -23,12 +23,12 @@ Cargo.hasMany(Testimonio, {
 //========= RELACION CARGO 1 - M MINISTROS ========= 
 
 Ministro.belongsTo(Cargo, {
-    foreignKey: 'cargosId',
+    foreignKey: 'cargoId',
     as: 'cargos'
 });
 
 Cargo.hasMany(Ministro, {
-    foreignKey: 'cargosId',
+    foreignKey: 'cargoId',
     as: 'ministros'
 });
 

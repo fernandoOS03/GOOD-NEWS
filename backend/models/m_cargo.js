@@ -6,15 +6,19 @@ const Cargo = database.define('Cargo', {
         type: DataTypes.INTEGER,
         primaryKey: true,
         autoIncrement: true,
-        allowNull: false  //Evite que se inserte un registro sin un valor en esta columna  | Equivalente a un not null en mysql
+        allowNull: false
     },
-    cargo: {
+    nombre: { 
         type: DataTypes.STRING(50),
         allowNull: false
+    },
+    descripcion: {
+        type: DataTypes.STRING(255),
+        allowNull: true 
     }
 }, {
-    tableName: 'cargo',
-    timestamps: false  // deshabilita la creacion de las columnas createAd y updatedAp evita  el rastreado de cuando se crearon y actualizaron los registos, cambiar a true si se quiere llevar un control
+    tableName: 'cargos', 
+    timestamps: false 
 });
 
 export default Cargo;
