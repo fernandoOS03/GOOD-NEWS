@@ -9,15 +9,27 @@ const Testimonio = database.define('Testimonio', {
         allowNull: false
     },
     nombreMiembro: {
-        type: DataTypes.STRING(25),
+        type: DataTypes.STRING(100),
         allowNull: false
+    },
+    fraseClave: {
+        type: DataTypes.STRING(200),
+        allowNull: true
     },
     testimonio: {
         type: DataTypes.TEXT,
         allowNull: false
     }, 
-    cargosId: {
+    cargoId: {
         type: DataTypes.INTEGER,
+        allowNull: true
+    },
+    imgTestimonio: {
+        type: DataTypes.STRING,
+        allowNull: true
+    },
+    videoUrl: {
+        type: DataTypes.STRING,
         allowNull: true
     }
 }, {

@@ -1,4 +1,5 @@
 import * as testimonioService from "../services/s_testimonio.js";
+import cloudinary from "../config/cloudinary.js";
 
 export const getAllTestimonios = async (req, res) => {
     try {
@@ -28,7 +29,23 @@ export const getTestimonioById = async (req, res) => {
 
 export const createTestimonio = async (req, res) => {
     try {
-        const data = await testimonioService.createTestimonio(req.body);
+        let imgTestimonio = "";
+        if(req.file){
+            const b64 = Buffer.from(req.file.buffer).toString("base64");
+            let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
+
+            const cldRes = await cloudinary.uploader.upload(dataURI,{
+                folder : "testimonios",
+                resource_type : "auto"
+            });   
+            imgTestimonio = cldRes.secure_url; 
+        };
+        const nuevoTestimonio = {
+            ...req.body,
+            imgTestimonio : imgTestimonio
+        };
+
+        const data = await testimonioService.createTestimonio(nuevoTestimonio);
         res.status(201).json({ success: true, message: "Testimonio creado Exitosamente.", id: data });
     } catch (error) {
         console.error("Error al crear el Testimonio : ", error);
@@ -38,9 +55,25 @@ export const createTestimonio = async (req, res) => {
 
 export const updateTestimonio = async (req, res) => {
     const { id } = req.params;
+    let datosParaActualizar = req.body;
+    let imgTestimonio = "";
+
+    if(req.file){
+        const b64 = Buffer.from(req.file.buffer).toString("base64");
+        let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
+
+        const cldRes = await cloudinary.uploader.upload(dataURI,{
+            folder : "testimonios",
+            resource_type : "auto"
+        });   
+        imgTestimonio = cldRes.secure_url; 
+    };
+     if(imgTestimonio !== ""){
+        datosParaActualizar.imgTestimonio = imgTestimonio;
+     }
 
     try {
-        const data = await testimonioService.updateTestimonio(id, req.body);
+        const data = await testimonioService.updateTestimonio(id, datosParaActualizar);
         if (data === 0) {
             return res.status(404).json({ success: false, message: "Testimonio no encontrado" });
         }

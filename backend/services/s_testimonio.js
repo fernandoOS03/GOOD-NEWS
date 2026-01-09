@@ -2,7 +2,7 @@ import m_testimonio from "../models/m_testimonio.js";
 
 export const getAllTestimonios = async () => {
     try {
-        const testimonios = await m_testimonio.findAll();
+        const testimonios = await m_testimonio.findAll({ include : ['cargo']});
         return testimonios;
     } catch (error) {
         console.error(" [Servicio] Error al obtener los testimonios de la DB: ", error);
