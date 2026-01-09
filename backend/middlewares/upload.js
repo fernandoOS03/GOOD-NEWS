@@ -1,5 +1,4 @@
 import multer from "multer";
-import { de } from "zod/locales";
 
 //el archivo se guarda como un buffer (datos binarios) temporalmente en la memoria
 const storage = multer.memoryStorage();

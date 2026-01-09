@@ -1,4 +1,5 @@
 import * as eventoService from "../services/s_evento.js";
+import cloudinary from "../config/cloudinary.js";
 
 export const getAllEventos = async (req, res) => {
     try {
@@ -28,7 +29,22 @@ export const getEventoById = async (req, res) => {
 
 export const createEvento = async (req, res) => {
     try {
-        const data = await eventoService.createEvento(req.body);
+        let imgEvento = ""
+        if(req.file){
+            const b64 = Buffer.from(req.file.buffer).toString("base64");
+            let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
+
+            const cldRes = await cloudinary.uploader.upload(dataURI,{
+                folder : "eventos",
+                resource_type : "auto"
+            });   
+            imgEvento = cldRes.secure_url; 
+        }
+        const nuevoEvento = {
+            ...req.body,
+            imgEvento : imgEvento
+        }
+        const data = await eventoService.createEvento(nuevoEvento);
         res.status(201).json({ success: true, message: "Evento creado exitosamente.", id: data});
     } catch (error) {
         console.error("Erro al crear el evento : ", error);
@@ -38,8 +54,28 @@ export const createEvento = async (req, res) => {
 
 export const updateEvento = async (req, res) => {
     const { id } = req.params;
+    let datosParaActualizar = req.body;
+    let imgEvento = ""
+   
+    if (req.file){
+        const b64 = Buffer.from(req.file.buffer).toString("base64");
+        let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
+
+        const cldRes = await cloudinary.uploader.upload(dataURI,{
+            folder : "eventos",
+            resource_type : "auto"
+        });   
+
+        imgEvento = cldRes.secure_url; 
+    }
+
+    //la imagen se actualiza siempre y exista, en caso de que no, se queda con la imagen que ya tenia
+    if(imgEvento !== ""){
+        datosParaActualizar.imgEvento = imgEvento;
+    }
+
     try {
-        const data = await eventoService.updateEvento(id, req.body);
+        const data = await eventoService.updateEvento(id, datosParaActualizar);
         if (data === 0) {
             return res.status(404).json({ success: false, message: "Evento no encontrado. " });
         }
