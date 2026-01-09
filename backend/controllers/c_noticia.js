@@ -1,4 +1,5 @@
 import * as noticiaService from "../services/s_noticia.js";
+import cloudinary from "../config/cloudinary.js";
 
 export const getAllNoticias = async (req, res) => {
   try {
@@ -27,7 +28,22 @@ export const getNoticiaById = async (req, res) => {
 
 export const createNoticia = async (req, res) => {
   try {
-    const data = await noticiaService.createNoticia(req.body);
+    let imgNoticia = ""
+    if(req.file){
+      const b64 = Buffer.from(req.file.buffer).toString("base64");
+      let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
+
+      const cldRes = await cloudinary.uploader.upload(dataURI,{
+          folder : "noticias",
+          resource_type : "auto"
+      });   
+      imgNoticia = cldRes.secure_url; 
+    }
+    const nuevoNoticia = {
+      ...req.body,
+      imgNoticia : imgNoticia
+    }
+    const data = await noticiaService.createNoticia(nuevoNoticia);
     res.status(201).json({ success: true, message: "Noticia creada Exitosamente.", id:data});
   } catch (error) {
     console.error("Error al crear la noticia : ", error);
@@ -37,9 +53,26 @@ export const createNoticia = async (req, res) => {
 
 export const updateNoticia = async (req, res) => {
   const { id } = req.params;
+  let datosParaActualizar = req.body;
+  let imgNoticia = "";
+
+  if (req.file){
+    const b64 = Buffer.from(req.file.buffer).toString("base64");
+    let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
+
+    const cldRes = await cloudinary.uploader.upload(dataURI,{
+        folder : "noticias",
+        resource_type : "auto"
+    });   
+    imgNoticia = cldRes.secure_url; 
+}
+
+if(imgNoticia !== ""){
+  datosParaActualizar.imgNoticia = imgNoticia;
+}
 
   try {
-    const data = await noticiaService.updateNoticia(id, req.body);
+    const data = await noticiaService.updateNoticia(id, datosParaActualizar);
     if (data === 0) {
       return res.status(404).json({ success: false, message: "Noticia no encontrada" });
     }

@@ -14,7 +14,7 @@ const Noticia = database.define(
       type: DataTypes.STRING(100),
       allowNull: false,
     },
-    fech: {
+    fecha: {
       type: DataTypes.DATE,
     },
     descripCard: {
@@ -23,7 +23,7 @@ const Noticia = database.define(
     descripCompleta: {
       type: DataTypes.TEXT,
     },
-    imagen: {
+    imgNoticia: {
       type: DataTypes.STRING,
       allowNull: true,
     },
