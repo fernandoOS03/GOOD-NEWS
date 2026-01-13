@@ -9,9 +9,9 @@ export const Login = async (req, res) => {
     };
 
     try {
-        const { token, rol } = await authService.loginUser(email, contrasenia);
+        const { token, rol, user } = await authService.loginUser(email, contrasenia);
 
-        res.status(200).json({ success: true, message: 'Autenticación exitosa', token, rol });
+        res.status(200).json({ success: true, message: 'Autenticación exitosa', token, rol, user });
 
     } catch (error) {
         //capturar el error lanzado por el servicio

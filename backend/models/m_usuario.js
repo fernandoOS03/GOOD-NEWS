@@ -47,7 +47,7 @@ const Usuario = database.define(
     timestamps: false,
     defaultScope: {
       attributes: {
-        exclude: ['contrasenia'] // Asegura de que select: false funcione globalmente
+        exclude: ['contrasenia'] 
 
       }
     },

@@ -24,7 +24,7 @@ export const loginUser = async (email, contrasenia) => {
   const payload = {
     usuario: {
       id: user.id,
-      rol: user.rol, //Información importante para la autorización
+      rol: user.rol,
     },
   };
 
@@ -35,5 +35,5 @@ export const loginUser = async (email, contrasenia) => {
     { expiresIn: '1h' }
   )
 
-  return { token, rol: user.rol };
+  return { token, rol: user.rol, user: {id: user.id, nombres: user.nombres, apellidos: user.apellidos, email: user.email, } };
 };
