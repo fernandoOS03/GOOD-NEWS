@@ -1,23 +1,19 @@
+import React from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 
-
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
-import { LoginPage } from '../pages/LoginPage.jsx';
-// Crea un archivo simple para evitar errores de compilación
-//import { NotFoundPage } from '../pages/NotFoundPage.jsx'; 
+import { LoginPage } from "../pages/LoginPage";
+import { AdminLayout } from "../components/layout/AdminLayout";
 
 export const AppRouter = () => {
-    return (
-        <BrowserRouter>
-            <Routes>
-                
-                <Route path="/" element={<LoginPage />} index />
-                <Route path="/login" element={<LoginPage />} />
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/" element={<Navigate to="/login" />} />
 
-                {/* Si no lo encuentras, salta a 404 */}
-               {/*<Route path="*" element={<NotFoundPage />} />*/}
-            </Routes>
-        </BrowserRouter>
-    );
+      <Route path = "/admin" element = {<AdminLayout />}>  
+        <Route index element={<h2>Bienvenido al Panel</h2>} />
+        <Route path = "users" element={<h2>AUI IRAN LOS USUARIOS</h2>}></Route>
+      </Route>
+    </Routes>
+  );
 };
