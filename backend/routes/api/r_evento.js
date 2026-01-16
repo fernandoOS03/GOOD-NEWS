@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { createEvento, updateEvento, deleteEvento, getAllEventos, getEventoById } from "../../controllers/c_evento.js";
-import upload from "../../middlewares/upload.js";
+import { upload } from "../../middlewares/upload.js";
 import { protect } from "../../middlewares/auth.js";
 import { checkRole } from "../../middlewares/role.js";
 const router = Router();

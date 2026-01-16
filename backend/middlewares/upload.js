@@ -1,9 +1,16 @@
 import multer from "multer";
+import {CloudinaryStorage} from "multer-storage-cloudinary";
+import cloudinary from "../config/cloudinary.js";
 
-//el archivo se guarda como un buffer (datos binarios) temporalmente en la memoria
-const storage = multer.memoryStorage();
+const storage = new CloudinaryStorage({
+    cloudinary: cloudinary,
+    params: {
+        folder: "good_news",
+        allowed_formats: ["jpg", "png", "jpeg", "gif", "webp"],
+    },
+});
 
-const upload = multer({
+export const upload = multer({
     storage: storage,
     limits :{
         fileSize : 1024 * 1024
@@ -11,4 +18,3 @@ const upload = multer({
     }
 });
 
-export default upload;

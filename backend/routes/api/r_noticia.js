@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { createNoticia, deleteNoticia, updateNoticia, getAllNoticias, getNoticiaById } from "../../controllers/c_noticia.js";
-import upload from "../../middlewares/upload.js";
+import { upload } from "../../middlewares/upload.js";
 import { protect } from "../../middlewares/auth.js";
 import { checkRole } from "../../middlewares/role.js";
 

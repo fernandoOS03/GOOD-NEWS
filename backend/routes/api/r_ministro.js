@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { createMinistro, deleteMinistro, updateMinistro, getAllMinistros, getMinistroById } from "../../controllers/c_ministro.js";
-import upload from "../../middlewares/upload.js";
+import { upload } from "../../middlewares/upload.js";
 import { protect } from "../../middlewares/auth.js";
 import { checkRole } from "../../middlewares/role.js";
 
