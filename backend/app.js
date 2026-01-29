@@ -23,7 +23,7 @@ app.use(cors());
 // 4. Definición de Rutas
 app.use('/api/auth', authRoutes);
 app.use('/api/cargo', cargoRoutes);
-app.use('/api/evento', eventoRoutes);
+app.use('/api/eventos', eventoRoutes);
 app.use('/api/noticia', noticiaRoutes);
 app.use('/api/usuario', usuarioRoutes);
 app.use('/api/ministros', ministroRoutes);

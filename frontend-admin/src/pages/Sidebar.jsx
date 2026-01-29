@@ -7,9 +7,11 @@ export const Sidebar = () => {
     <aside>
     {   
         sidebarLinks.map((item) => (            
-            <Link to = {item.path} key = {item.path}>
-                <item.icon />
-                <span>{item.name}</span>
+            <Link 
+              to = {item.path} 
+              key = {item.path}>
+              <item.icon />
+              <span>{item.name}</span>
             </Link>
         ))
     }

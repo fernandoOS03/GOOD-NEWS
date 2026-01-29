@@ -13,19 +13,24 @@ const Evento = database.define('Evento', {
         allowNull: false
     },
     fechaInicio: {
-        type: DataTypes.DATE
+        type: DataTypes.DATE, 
+        allowNull: false
     },
     fechaFin: {
-        type: DataTypes.DATE
+        type: DataTypes.DATE,
+        allowNull: false
     },
     lugar: {
-        type: DataTypes.STRING(150)
+        type: DataTypes.STRING(150),
+        allowNull: false
     },
     descripCard: {
-        type: DataTypes.STRING(200)
+        type: DataTypes.STRING(200),
+        allowNull: false
     },
     descripCompleta: {
-        type: DataTypes.TEXT
+        type: DataTypes.TEXT,
+        allowNull: false
     },
     imgEvento: {
         type: DataTypes.STRING

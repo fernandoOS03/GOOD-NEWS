@@ -8,7 +8,7 @@ const API_ENDPOINT = '/usuarios';
 
 export const getAllUsers = async () => {
     const res = await axiosInstance.get(API_ENDPOINT);
-    return res.data; //Asumen que el backend esta devolviendo { success: true, data: [...] 
+    return res.data; 
 };
 
 export const createUser = async (userData) => {
@@ -27,6 +27,6 @@ export const deleteUser = async (userId) => {
 };
 
 export const getUserById = async (userId) => {
-    const res = await axiosInstance.delete(`${API_ENDPOINT}/${userId}`);
+    const res = await axiosInstance.get(`${API_ENDPOINT}/${userId}`);
     return res.data;
-}
+} 

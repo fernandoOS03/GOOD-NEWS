@@ -29,60 +29,40 @@ export const getEventoById = async (req, res) => {
 
 export const createEvento = async (req, res) => {
     try {
-        let imgEvento = ""
-        if(req.file){
-            const b64 = Buffer.from(req.file.buffer).toString("base64");
-            let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
+        const urlImagen = req.file ? req.file.path : ""; 
 
-            const cldRes = await cloudinary.uploader.upload(dataURI,{
-                folder : "eventos",
-                resource_type : "auto"
-            });   
-            imgEvento = cldRes.secure_url; 
-        }
         const nuevoEvento = {
             ...req.body,
-            imgEvento : imgEvento
+            imgEvento : urlImagen
         }
+
         const data = await eventoService.createEvento(nuevoEvento);
         res.status(201).json({ success: true, message: "Evento creado exitosamente.", id: data});
+
     } catch (error) {
-        console.error("Erro al crear el evento : ", error);
-        res.status(500).json({ success: false, message: "Error..." });
+        console.error("Error al crear el evento : ", error);
+        res.status(500).json({ success: false, message: "Error al crear el evento" });
     }
 };
 
 export const updateEvento = async (req, res) => {
     const { id } = req.params;
-    let datosParaActualizar = req.body;
-    let imgEvento = ""
-   
-    if (req.file){
-        const b64 = Buffer.from(req.file.buffer).toString("base64");
-        let dataURI = "data:" + req.file.mimetype + ";base64," + b64;
-
-        const cldRes = await cloudinary.uploader.upload(dataURI,{
-            folder : "eventos",
-            resource_type : "auto"
-        });   
-
-        imgEvento = cldRes.secure_url; 
-    }
-
-    //la imagen se actualiza siempre y exista, en caso de que no, se queda con la imagen que ya tenia
-    if(imgEvento !== ""){
-        datosParaActualizar.imgEvento = imgEvento;
+    let datosParaActualizar = { ...req.body };
+    
+    if (req.file) {
+        datosParaActualizar.imgEvento = req.file.path;
     }
 
     try {
         const data = await eventoService.updateEvento(id, datosParaActualizar);
+        
         if (data === 0) {
-            return res.status(404).json({ success: false, message: "Evento no encontrado. " });
+            return res.status(404).json({ success: false, message: "Evento no encontrado." });
         }
         res.status(200).json({ success: true, message: "Evento actualizado correctamente." });
     } catch (error) {
         console.error("Error al editar el evento : ", error);
-        res.status(500).json({ success: false, message: "Error..." });
+        res.status(500).json({ success: false, message: "Error al editar el evento" });
     }
 };
 

@@ -14,7 +14,7 @@ export const checkRole = (rolesRequeridos) => {
             //El usuario cuenta con el rol
             next();
         } else{
-             res.status(403).json({succes: false, message: `Acceso denegado, Rol '${usuarioRol}', no cuento con permiso para realizar esta opcion`});
+             res.status(403).json({success: false, message: `Acceso denegado, Rol '${usuarioRol}', no cuento con permiso para realizar esta opcion`});
         };
     }
 };

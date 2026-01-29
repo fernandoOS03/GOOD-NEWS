@@ -2,59 +2,65 @@ import { Calendar, FileText, Home, LogOut, MapPin, Star, Users } from "lucide-re
 
 export const sidebarLinks = [
     //---------------------------------------
-    // Sección Principal
+    // Seccion Principal
     //---------------------------------------
     {
         name: 'Dashboard',
         icon: Home,
-        path: '/',
+        path: 'dashboard',
         roles: ['super_admin', 'admin', 'editor'],
     },
 
     //---------------------------------------
-    // Sección Administración de contenido
+    // Sección Administracion de contenido
     //---------------------------------------
     {
         name: 'Noticias',
         icon: FileText,
-        path: '/noticias',
+        path: 'noticias',
         roles: ['super_admin', 'admin', 'editor'],
     },
 
     {
         name: 'Eventos',
         icon: Calendar,
-        path: '/eventos',
+        path: 'eventos',
         roles: ['super_admin', 'admin'],
     },
 
     {
         name: 'Testimmonios',
         icon: Star,
-        path: '/testimonios',
+        path: 'testimonios',
         roles: ['super_admin', 'admin', 'editor'],
     },
 
     //---------------------------------------
-    // Sección de configuración del sistema
+    // Sección de configuracion del sistema
     //---------------------------------------
     {
         name: 'Usuarios y Roles',
         icon: Users,
-        path: '/sedes',
+        path: 'users',
         roles: ['super_admin'],
     },
 
     {
         name: 'Sedes',
         icon: MapPin,
-        path: '/sedes',
+        path: 'sedes',
         roles: ['super_admin', 'admin'],
+    },
+    {
+        name: 'Cerrar sesion',
+        icon: LogOut,
+        path: 'logout',
+        roles: ['super_admin', 'admin', 'editor'],
     }
 ];
 
 //Enlace de cerrar sesion, siempre visible para todos 
-export const logoutLink = {
+export const LogoutLink = {
     name: 'Cerrar sesion',
     icon: LogOut,
     action: 'logout'

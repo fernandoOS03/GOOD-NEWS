@@ -35,7 +35,7 @@ export const connection = async ({force} ={}) => {
         // await Noticia.sync({ alter: true });
         // await Usuario.sync({ alter: true });
 
-        await database.sync({force : force, alter : true});
+        await database.sync({force : force});
 
     } catch (error) {
         console.error("Error en la conexion y sincronizacion : ", error);

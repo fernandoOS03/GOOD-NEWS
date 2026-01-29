@@ -1,9 +1,10 @@
 import m_evento from "../models/m_evento.js";
+import TipoEvento from "../models/m_tipoEvento.js";
 
 export const geteventos = async () => {
     try {
         const eventos = await m_evento.findAll({
-            include: ['tipoEvento']
+            include: [{ model : TipoEvento, as : 'tipoEvento'}]
         });
         return eventos;
     } catch (error) {
@@ -16,7 +17,7 @@ export const geteventos = async () => {
 export const getEventoById = async (id) => {
     try {
         const evento = await m_evento.findByPk(id, {
-            include: ['tipoEvento']
+            include: [{ model : TipoEvento, as : 'tipoEvento'}]
         });
         return evento;
     } catch (error) {

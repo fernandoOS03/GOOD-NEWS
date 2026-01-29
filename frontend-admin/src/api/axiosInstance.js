@@ -6,7 +6,7 @@ const axiosInstance = axios.create({
     baseURL: API_URL,
     headers: {
         //Esto se asegura que siempre enviamos datos en formatos json
-        'Content-type': 'application/json',
+        //'Content-type': 'application/json',
     },
 }
 );
