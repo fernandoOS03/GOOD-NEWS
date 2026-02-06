@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { createEvento } from '../../../api/apiEventos';
 
-export const useCreateEvento = () =>{
+export const useCreateEvento = (evento) =>{
     const [formulario, setFormulario] = useState({
         titulo: '',
         fechaInicio: '',
@@ -14,6 +14,7 @@ export const useCreateEvento = () =>{
     });
 
     const [preview, setPreview] = useState(null);
+    
 
     //Escribir texto
     const handleChange = (e) => {
@@ -39,6 +40,27 @@ export const useCreateEvento = () =>{
             }
         }
     }, [preview]);
+
+
+    useEffect(() => {
+        if(evento !== null){
+            setFormulario(evento);
+            setPreview (evento.imgEvento);
+            
+        } else {
+            setFormulario({
+                titulo: '',
+                fechaInicio: '',
+                fechaFin: '',
+                lugar: '',
+                descripCard: '',
+                descripCompleta: '',
+                imgEvento: '', 
+                tipoEventosId: '',
+            });
+            setPreview(null); 
+        }
+    }, [evento]);
 
 
     //Enviar formulario

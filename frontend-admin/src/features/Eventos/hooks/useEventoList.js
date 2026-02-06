@@ -4,6 +4,8 @@ import { getAllEvents, deleteEvento } from '../../../api/apiEventos';
 export const useEventoList = () => {
    const [eventos, setEventos] = useState([]);
    const [loading, setLoading] = useState(true);   
+   const [isModalOpen, setIsModalOpen] = useState(false);
+   const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
    
    //funcion para traer los datos   
    const loadEventos = async () => {
@@ -35,7 +37,7 @@ export const useEventoList = () => {
       }  
    };
 
-   return {loadEventos, handleDelete, eventos, loading};
+   return {loadEventos, handleDelete, eventos, loading, isModalOpen, eventoSeleccionado, setIsModalOpen, setEventoSeleccionado};
 
 };
 

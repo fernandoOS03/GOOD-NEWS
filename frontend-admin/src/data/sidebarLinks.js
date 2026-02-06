@@ -50,12 +50,6 @@ export const sidebarLinks = [
         icon: MapPin,
         path: 'sedes',
         roles: ['super_admin', 'admin'],
-    },
-    {
-        name: 'Cerrar sesion',
-        icon: LogOut,
-        path: 'logout',
-        roles: ['super_admin', 'admin', 'editor'],
     }
 ];
 

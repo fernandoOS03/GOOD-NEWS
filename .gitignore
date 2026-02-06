@@ -9,8 +9,6 @@ node_modules/
 # VARIABLES DE ENTORNO Y SEGURIDAD
 # ==========================
 # Ignora todos los archivos .env excepto el de ejemplo (si quisieras tenerlo)
-.env
-.env.*
 !.env.example
 
 # ==========================
@@ -49,7 +47,6 @@ Desktop.ini
 
 # Editores (VS Code, IntelliJ)
 .idea/
-.vscode/
 *.suo
 *.ntvs
 *.njsproj
@@ -68,3 +65,4 @@ coverage/
 *.sqlite
 *.db
 /data/*.db
+config.bat

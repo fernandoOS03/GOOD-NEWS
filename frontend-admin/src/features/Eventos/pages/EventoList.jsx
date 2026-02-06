@@ -2,10 +2,19 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Edit, Trash2, Plus, Calendar, MapPin } from 'lucide-react';
 import { useEventoList } from '../hooks/useEventoList';
+import { EventoModal } from '../components/EventoModal';
 
 export const EventosList = () => {
     // 2. USAMOS EL HOOK (Destructuramos lo que retornaste)
-    const { eventos, loading, handleDelete } = useEventoList();
+    const { eventos, 
+            loading, 
+            handleDelete, 
+            setIsModalOpen, 
+            setEventoSeleccionado,
+            isModalOpen,
+            eventoSeleccionado
+          
+    } = useEventoList();
 
     if (loading) return <div className="p-10 text-center">Cargando eventos...</div>;
 
@@ -14,7 +23,7 @@ export const EventosList = () => {
             <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-bold text-gray-800">Gestión de Eventos</h2>
                 
-                {/* Botón Crear */}
+                {/* Botón Crear 
                 <Link 
                     to="/admin/eventos/create" 
                     className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center gap-2 transition-colors"
@@ -22,6 +31,15 @@ export const EventosList = () => {
                     <Plus size={20} />
                     Nuevo Evento
                 </Link>
+                */}
+
+                <button 
+                onClick = {() => {setIsModalOpen(true); setEventoSeleccionado(null);}}
+                className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md flex items-center gap-2 transition-colors">
+                    <Plus size={20} />
+                    Nuevo Evento
+                </button>
+
             </div>
 
             <div className="overflow-x-auto">
@@ -60,10 +78,15 @@ export const EventosList = () => {
                                 </td>
                                 <td className="py-3 px-6 text-center">
                                     <div className="flex item-center justify-center gap-4">
-                                        {/* Botón Editar (Solo redirige por ahora) */}
+                                        {/* Botón Editar (Solo redirige por ahora) 
                                         <Link to={`/admin/eventos/editar/${evento.id}`}>
                                             <Edit size={18} className="text-blue-500 hover:text-blue-700 cursor-pointer" />
                                         </Link>
+                                        */}
+
+                                        <button onClick = {() => {setIsModalOpen(true); setEventoSeleccionado(evento);}}>
+                                            <Edit size={18} className="text-blue-500 hover:text-blue-700 cursor-pointer" />
+                                        </button>
                                         
                                         {/* Botón Eliminar (Usa tu función del hook) */}
                                         <button onClick={() => handleDelete(evento.id)}>
@@ -84,6 +107,12 @@ export const EventosList = () => {
                     </tbody>
                 </table>
             </div>
+            <EventoModal 
+                isOpen={isModalOpen}
+                evento={eventoSeleccionado}
+                onClose={() => setIsModalOpen(false)
+            }>
+            </EventoModal>
         </div>
     );
 };
